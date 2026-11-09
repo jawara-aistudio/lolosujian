@@ -1,0 +1,58 @@
+import { FlashcardItem } from '@/types/exam';
+
+export const initialFlashcards: FlashcardItem[] = [
+  {
+    id: 'fc-1',
+    category: 'TWK',
+    title: 'Pasal 27 Ayat (3) UUD 1945',
+    question: 'Apa isi dan makna dari Pasal 27 Ayat (3) UUD 1945?',
+    answer: '"Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."',
+    mnemonicTips: 'Ingat angka 27: Ada 3 ayat. Ayat 1 = Persamaan hukum. Ayat 2 = Pekerjaan & penghidupan layak. Ayat 3 = Bela Negara.',
+    leitnerBox: 1,
+  },
+  {
+    id: 'fc-2',
+    category: 'TWK',
+    title: 'Pancasila Sila Ke-2 (Kemanusiaan yang Adil dan Beradab)',
+    question: 'Sebutkan salah satu butir pengamalan penting Sila ke-2 Pancasila!',
+    answer: 'Mengakui persamaan derajat, hak, dan kewajiban asasi setiap manusia tanpa membeda-bedakan suku, keturunan, agama, dan gender. Serta gemar melakukan kegiatan kemanusiaan.',
+    mnemonicTips: 'Kata kunci Sila 2: Kemanusiaan, Tenggang Rasa, Hak Asasi, Kegiatan Amal/Relawan.',
+    leitnerBox: 1,
+  },
+  {
+    id: 'fc-3',
+    category: 'TWK',
+    title: 'Pasal 30 Ayat (1) & (2) UUD 1945 (Hankamrata)',
+    question: 'Bagaimana konsep sistem pertahanan dan keamanan negara menurut Pasal 30 ayat (2)?',
+    answer: 'Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata): TNI dan POLRI sebagai kekuatan utama, dan Rakyat sebagai kekuatan pendukung.',
+    mnemonicTips: 'TNI/POLRI = Kekuatan UTAMA. Rakyat = Kekuatan PENDUKUNG.',
+    leitnerBox: 1,
+  },
+  {
+    id: 'fc-4',
+    category: 'TIU',
+    title: 'Trik Cepat Aljabar: Selisih Kuadrat',
+    question: 'Berapa cara tercepat menghitung: $a^2 - b^2$?',
+    answer: '$a^2 - b^2 = (a - b)(a + b)$\n\nContoh: $85^2 - 15^2 = (85 - 15)(85 + 15) = 70 \\times 100 = 7.000$. Tidak perlu mengalikan 85 x 85!',
+    mnemonicTips: 'Kurangi dulu, lalu jumlahkan, kemudian kalikan keduanya.',
+    leitnerBox: 1,
+  },
+  {
+    id: 'fc-5',
+    category: 'TIU',
+    title: 'Rumus Cepat: Kecepatan Rata-Rata Pulang-Pergi',
+    question: 'Jika seseorang pergi dengan kecepatan $V_1$ dan pulang dengan rute yang sama berkecepatan $V_2$, berapa kecepatan rata-ratanya?',
+    answer: '$$V_{\\text{rata-rata}} = \\frac{2 \\times V_1 \\times V_2}{V_1 + V_2}$$\n\n(Bukan $\\frac{V_1 + V_2}{2}$ karena jarak tempuh sama, waktu tempuh berbeda).',
+    mnemonicTips: 'Dua kali hasil kali dibagi hasil jumlah!',
+    leitnerBox: 1,
+  },
+  {
+    id: 'fc-6',
+    category: 'TIU',
+    title: 'Deret Fibonacci & Deret Bertingkat',
+    question: 'Bagaimana mendeteksi deret yang polanya melompati 1 atau 2 angka?',
+    answer: 'Jika angka dalam deret naik-turun secara bergantian (misal: 3, 10, 5, 12, 7, 14), selalu pisahkan menjadi 2 deret berbeda (indeks ganjil dan indeks genap).',
+    mnemonicTips: 'Pola gergaji (naik-turun) = deret ganda bersilang!',
+    leitnerBox: 1,
+  },
+];
