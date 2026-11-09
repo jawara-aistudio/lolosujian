@@ -1,31 +1,14 @@
 {
-  "name": "lolos-ujian",
-  "version": "0.1.0",
+  "name": "lolos-ujian-workspace",
+  "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "lolos-ujian"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "canvas-confetti": "^1.9.4",
-    "katex": "^0.19.1",
-    "lucide-react": "^1.70.0",
-    "next": "16.4.5",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "^4",
-    "@types/canvas-confetti": "^1.9.0",
-    "@types/katex": "^0.16.8",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.5",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "dev": "npm run dev --workspace=lolos-ujian",
+    "build": "npm run build --workspace=lolos-ujian",
+    "start": "npm run start --workspace=lolos-ujian",
+    "lint": "npm run lint --workspace=lolos-ujian"
   }
 }
