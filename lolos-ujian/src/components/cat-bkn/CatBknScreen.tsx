@@ -20,9 +20,12 @@ import {
   ShieldCheck, 
   BarChart2, 
   Award,
-  Layers
+  Layers,
+  LayoutGrid,
+  X
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { useAuth } from '@/context/AuthContext';
 
 interface CatBknScreenProps {
   questions: Question[];
@@ -30,6 +33,7 @@ interface CatBknScreenProps {
   onOpenDiagnostic: () => void;
   onOpenRadar: () => void;
   onSwitchMode: () => void;
+  onBackToDashboard?: () => void;
 }
 
 export const CatBknScreen: React.FC<CatBknScreenProps> = ({
@@ -38,7 +42,12 @@ export const CatBknScreen: React.FC<CatBknScreenProps> = ({
   onOpenDiagnostic,
   onOpenRadar,
   onSwitchMode,
+  onBackToDashboard,
 }) => {
+  const { profile } = useAuth();
+  const participantName = profile?.fullName?.toUpperCase() || 'JAMALUDDIN (PESERTA CPNS)';
+  const participantNo = profile?.participantNumber || (profile?.id ? profile.id.slice(0, 10).toUpperCase() : '2400010091');
+
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<number, UserAnswer>>({});
   const [selectedOption, setSelectedOption] = useState<OptionKey | null>(null);
@@ -46,6 +55,7 @@ export const CatBknScreen: React.FC<CatBknScreenProps> = ({
   const [remainingSeconds, setRemainingSeconds] = useState<number>(100 * 60); // 100 menit = 6.000 detik
   const [isOnline, setIsOnline] = useState<boolean>(true);
   const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false);
+  const [showMobileMatrix, setShowMobileMatrix] = useState<boolean>(false);
   const [filterCategory, setFilterCategory] = useState<'ALL' | 'TWK' | 'TIU' | 'TKP'>('ALL');
 
   // Track time spent on the active question
@@ -289,8 +299,8 @@ export const CatBknScreen: React.FC<CatBknScreenProps> = ({
             <div className="hidden lg:flex items-center gap-2 bg-blue-900/40 px-3 py-1.5 rounded border border-blue-400/30">
               <User className="w-4 h-4 text-amber-300" />
               <div>
-                <p className="font-semibold text-white">PESERTA: JAMALUDDIN</p>
-                <p className="text-[11px] text-blue-200">NO: 2400010091 | PIN: 8742</p>
+                <p className="font-semibold text-white">PESERTA: {participantName}</p>
+                <p className="text-[11px] text-blue-200">NO: {participantNo} | PIN: 8742</p>
               </div>
             </div>
 
@@ -310,10 +320,19 @@ export const CatBknScreen: React.FC<CatBknScreenProps> = ({
             </div>
 
             {/* Timer CAT BKN Besar */}
-            <div className="flex items-center gap-2 bg-[#d90429] text-white px-4 py-1.5 rounded shadow-inner font-mono font-bold text-base md:text-xl tracking-wider border-2 border-red-300">
-              <Clock className="w-5 h-5 animate-pulse text-amber-300" />
+            <div className="flex items-center gap-1.5 sm:gap-2 bg-[#d90429] text-white px-2.5 sm:px-4 py-1.5 rounded shadow-inner font-mono font-bold text-sm sm:text-base md:text-xl tracking-wider border-2 border-red-300">
+              <Clock className="w-4 sm:w-5 h-4 sm:h-5 animate-pulse text-amber-300" />
               <span>{formatTime(remainingSeconds)}</span>
             </div>
+
+            {/* Button Nomor Soal Mobile */}
+            <button
+              onClick={() => setShowMobileMatrix(true)}
+              className="lg:hidden bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-2.5 py-1.5 rounded shadow transition active:scale-95 flex items-center gap-1 border border-amber-500"
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>No. {currentQuestionNumber}</span>
+            </button>
 
             {/* Button Selesai Ujian */}
             <button
@@ -339,6 +358,14 @@ export const CatBknScreen: React.FC<CatBknScreenProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
+          {onBackToDashboard && (
+            <button
+              onClick={onBackToDashboard}
+              className="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-2.5 py-0.5 rounded transition flex items-center gap-1 border border-slate-700"
+            >
+              <span>← Menu Utama</span>
+            </button>
+          )}
           <button
             onClick={onSwitchMode}
             className="text-xs bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-2.5 py-0.5 rounded transition flex items-center gap-1"
@@ -350,7 +377,7 @@ export const CatBknScreen: React.FC<CatBknScreenProps> = ({
       </div>
 
       {/* 3. Main Workspace: Layar Ujian BKN (Kiri) + Matriks Soal (Kanan) */}
-      <main className="flex-1 max-w-[1600px] w-full mx-auto p-3 md:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <main className="flex-1 max-w-[1600px] w-full mx-auto p-3 md:p-5 pb-24 lg:pb-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Kolom Kiri: Lembar Soal & Pilihan Opsi (8 Kolom) */}
         <section className="lg:col-span-8 flex flex-col gap-4">
           <div className="bg-white rounded-md shadow-sm border border-slate-300 overflow-hidden flex flex-col flex-1">
@@ -453,7 +480,7 @@ export const CatBknScreen: React.FC<CatBknScreenProps> = ({
         </section>
 
         {/* Kolom Kanan: Matriks 110 Nomor Soal CAT BKN (4 Kolom) */}
-        <aside className="lg:col-span-4 flex flex-col gap-3">
+        <aside className="hidden lg:flex lg:col-span-4 flex-col gap-3">
           <div className="bg-white rounded-md shadow-sm border border-slate-300 p-4 flex flex-col">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200 mb-3">
               <span className="font-bold text-slate-800 text-sm md:text-base">DAFTAR NOMOR SOAL</span>
@@ -563,6 +590,173 @@ export const CatBknScreen: React.FC<CatBknScreenProps> = ({
           </div>
         </aside>
       </main>
+
+      {/* Sticky Bottom Navigation Bar Khusus Layar Ponsel (Mobile-First Thumb Friendly) */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t-2 border-slate-300 px-3 py-2.5 z-40 shadow-[0_-4px_16px_rgba(0,0,0,0.12)] flex items-center justify-between gap-1.5">
+        <button
+          onClick={handlePrev}
+          disabled={currentIndex === 0}
+          className="p-2 sm:px-3 sm:py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 disabled:opacity-30 font-bold text-xs flex items-center gap-1 active:scale-95 transition"
+        >
+          <ChevronLeft className="w-4 h-4" />
+          <span className="hidden sm:inline">Sebelumnya</span>
+        </button>
+
+        <button
+          onClick={handleToggleDoubtful}
+          className={`px-3 py-2 rounded-lg text-xs font-bold border-2 transition active:scale-95 flex items-center gap-1 ${
+            isDoubtful
+              ? 'bg-amber-400 border-amber-500 text-slate-950 shadow'
+              : 'bg-amber-100 border-amber-300 text-amber-900 hover:bg-amber-200'
+          }`}
+        >
+          <AlertTriangle className="w-3.5 h-3.5" />
+          <span>{isDoubtful ? 'Ragu (Aktif)' : 'Ragu'}</span>
+        </button>
+
+        <button
+          onClick={() => setShowMobileMatrix(true)}
+          className="px-2.5 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 text-xs font-bold flex items-center gap-1 active:scale-95 transition"
+        >
+          <LayoutGrid className="w-3.5 h-3.5 text-blue-700" />
+          <span>{currentQuestionNumber}/{questions.length}</span>
+        </button>
+
+        <button
+          onClick={handleSaveAnswer}
+          className="px-4 py-2 rounded-lg bg-[#005599] hover:bg-[#003e70] text-white font-bold text-xs flex items-center gap-1.5 shadow active:scale-95 transition"
+        >
+          <Save className="w-3.5 h-3.5" />
+          <span>Simpan & Lanjut</span>
+        </button>
+      </div>
+
+      {/* Laci Lembar Nomor Soal Mobile (Bottom Sheet / Modal) */}
+      {showMobileMatrix && (
+        <div className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="bg-white rounded-t-2xl sm:rounded-xl max-w-lg w-full p-4 sm:p-5 shadow-2xl border border-slate-300 max-h-[85vh] flex flex-col animate-in slide-in-from-bottom duration-200">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-3">
+              <div>
+                <h3 className="font-extrabold text-slate-900 text-base">Navigasi Nomor Soal</h3>
+                <p className="text-xs text-slate-500">Ketuk nomor untuk langsung lompat ke soal</p>
+              </div>
+              <button
+                onClick={() => setShowMobileMatrix(false)}
+                className="p-1.5 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Filter Tab Kategori */}
+            <div className="grid grid-cols-4 gap-1 mb-3 text-xs font-bold text-center">
+              <button
+                onClick={() => setFilterCategory('ALL')}
+                className={`py-1.5 rounded ${filterCategory === 'ALL' ? 'bg-[#003366] text-white' : 'bg-slate-100 text-slate-600'}`}
+              >
+                Semua
+              </button>
+              <button
+                onClick={() => setFilterCategory('TWK')}
+                className={`py-1.5 rounded ${filterCategory === 'TWK' ? 'bg-[#003366] text-white' : 'bg-slate-100 text-slate-600'}`}
+              >
+                TWK (30)
+              </button>
+              <button
+                onClick={() => setFilterCategory('TIU')}
+                className={`py-1.5 rounded ${filterCategory === 'TIU' ? 'bg-[#003366] text-white' : 'bg-slate-100 text-slate-600'}`}
+              >
+                TIU (35)
+              </button>
+              <button
+                onClick={() => setFilterCategory('TKP')}
+                className={`py-1.5 rounded ${filterCategory === 'TKP' ? 'bg-[#003366] text-white' : 'bg-slate-100 text-slate-600'}`}
+              >
+                TKP (45)
+              </button>
+            </div>
+
+            {/* Grid 110 Nomor Soal Mobile */}
+            <div className="flex-1 overflow-y-auto p-1 grid grid-cols-5 gap-2 max-h-[50vh] scrollbar-thin">
+              {filteredQuestions.map(q => {
+                const ans = answers[q.number];
+                const isCurrent = q.number === currentQuestionNumber;
+                const hasAnswer = ans && ans.selectedOption !== null;
+                const isDoubt = ans && ans.isDoubtful;
+
+                let colorClasses = 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100';
+                if (isDoubt) {
+                  colorClasses = 'bg-amber-400 border-amber-500 text-slate-950 font-extrabold shadow-sm';
+                } else if (hasAnswer) {
+                  colorClasses = 'bg-[#2b9348] border-[#206f36] text-white font-extrabold shadow-sm';
+                }
+
+                if (isCurrent) {
+                  colorClasses += ' ring-2 ring-offset-1 ring-blue-600 font-black';
+                }
+
+                return (
+                  <button
+                    key={q.number}
+                    onClick={() => {
+                      recordCurrentQuestionTime();
+                      const targetIdx = questions.findIndex(item => item.number === q.number);
+                      if (targetIdx !== -1) setCurrentIndex(targetIdx);
+                      setShowMobileMatrix(false);
+                    }}
+                    className={`h-10 text-xs rounded-lg border transition flex flex-col items-center justify-center ${colorClasses}`}
+                  >
+                    <span className="font-bold">{q.number}</span>
+                    {hasAnswer && !isDoubt && (
+                      <span className="text-[10px] leading-none opacity-90">{ans.selectedOption}</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Keterangan Warna */}
+            <div className="mt-3 pt-3 border-t border-slate-200 grid grid-cols-3 gap-2 text-[11px] text-slate-600 font-medium">
+              <div className="flex items-center gap-1.5">
+                <span className="w-3.5 h-3.5 rounded bg-[#2b9348] inline-block" />
+                <span>Dijawab ({answeredCount})</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="w-3.5 h-3.5 rounded bg-amber-400 inline-block" />
+                <span>Ragu ({doubtfulCount})</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block" />
+                <span>Kosong ({unansweredCount})</span>
+              </div>
+            </div>
+
+            {/* Quick Action Buttons */}
+            <div className="mt-3 pt-2 border-t border-slate-100 flex items-center gap-2">
+              <button
+                onClick={() => {
+                  setShowMobileMatrix(false);
+                  onOpenDiagnostic();
+                }}
+                className="flex-1 py-2 rounded-lg bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs font-bold flex items-center justify-center gap-1 transition"
+              >
+                <BarChart2 className="w-3.5 h-3.5 text-indigo-600" />
+                <span>AI Heatmap</span>
+              </button>
+              <button
+                onClick={() => {
+                  setShowMobileMatrix(false);
+                  onOpenRadar();
+                }}
+                className="flex-1 py-2 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold flex items-center justify-center gap-1 transition"
+              >
+                <Award className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Radar Formasi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Confirmation Modal: Selesai Ujian */}
       {showConfirmModal && (

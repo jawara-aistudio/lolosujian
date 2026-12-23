@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient: Deep Enterprise Teal -->
+    <linearGradient id="bumnSqBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#021413" />
+      <stop offset="45%" stop-color="#042f2e" />
+      <stop offset="100%" stop-color="#0d524f" />
+    </linearGradient>
+
+    <!-- 'L' Gradient: Teal to Emerald -->
+    <linearGradient id="bumnL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4" />
+      <stop offset="70%" stop-color="#0d9488" />
+      <stop offset="100%" stop-color="#115e59" />
+    </linearGradient>
+
+    <!-- 'U' Gradient: Teal to Mint Growth -->
+    <linearGradient id="bumnU" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#134e4a" />
+      <stop offset="50%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#a7f3d0" />
+    </linearGradient>
+
+    <filter id="bumnShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.7" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#14b8a6" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- 1. Squircle Canvas -->
+  <rect width="512" height="512" rx="116" fill="url(#bumnSqBg)" />
+  <rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="rgba(45,212,191,0.25)" stroke-width="2.5" />
+  
+  <circle cx="256" cy="220" r="170" stroke="rgba(45,212,191,0.12)" stroke-width="1.5" stroke-dasharray="8 6" fill="none" />
+
+  <!-- 2. Central Iconic 'LU' Monogram -->
+  <g filter="url(#bumnShadow)" transform="translate(18, -12)">
+    <!-- 'L' -->
+    <path d="M 124,120
+             L 178,120
+             L 158,252
+             L 242,252
+             L 230,306
+             L 94,306
+             Z"
+          fill="url(#bumnL)" />
+
+    <!-- 'U' -->
+    <path d="M 246,120
+             L 300,120
+             L 282,238
+             C 278,262 296,274 316,274
+             C 336,274 348,260 354,238
+             L 378,136
+             L 432,136
+             L 404,244
+             C 390,296 352,322 304,322
+             C 254,322 226,294 234,244
+             Z"
+          fill="url(#bumnU)" />
+
+    <!-- Corporate Growth Diamond / Star atop 'U' -->
+    <g transform="translate(422, 114)">
+      <polygon points="0,-18 16,0 0,18 -16,0" fill="#2dd4bf" stroke="#ffffff" stroke-width="2" />
+      <circle cx="0" cy="0" r="3" fill="#ffffff" />
+    </g>
+  </g>
+
+  <!-- 3. Bottom Accent Bar -->
+  <rect x="180" y="380" width="152" height="4" rx="2" fill="#2dd4bf" opacity="0.85" />
+  <circle cx="256" cy="382" r="4" fill="#a7f3d0" />
+
+  <!-- 4. UNMISTAKABLE BRAND NAME: LU BUMN -->
+  <text x="256" y="434"
+        font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Montserrat', 'Segoe UI', Roboto, sans-serif"
+        font-size="44"
+        font-weight="900"
+        letter-spacing="5"
+        fill="#ffffff"
+        text-anchor="middle">
+    LU<tspan fill="#2dd4bf"> BUMN</tspan>
+  </text>
+
+  <!-- Clean Sub-indicator -->
+  <text x="256" y="464"
+        font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif"
+        font-size="13"
+        font-weight="800"
+        letter-spacing="5"
+        fill="#94a3b8"
+        text-anchor="middle">
+    RBB &amp; CORE VALUES
+  </text>
+</svg>

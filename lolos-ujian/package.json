@@ -5,10 +5,23 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cpns": "node scripts/switch-app.js cpns && next build",
+    "build:utbk": "node scripts/switch-app.js utbk && next build",
+    "build:bumn": "node scripts/switch-app.js bumn && next build",
+    "build:export": "cross-env NEXT_EXPORT=true next build",
+    "android:sync": "npm run build:export && cap sync android",
+    "android:open": "cap open android",
+    "android:apk": "npm run build:export && cap sync android && cd android && .\\gradlew.bat assembleDebug",
+    "android:bundle": "npm run build:export && cap sync android && cd android && .\\gradlew.bat bundleRelease",
+    "seed": "node scripts/seed-supabase.mjs && npx tsx scripts/seed-questions.ts",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.0",
     "canvas-confetti": "^1.9.4",
     "katex": "^0.19.1",
     "lucide-react": "^1.70.0",
@@ -17,12 +30,14 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.0",
     "@tailwindcss/turbopack": "^4",
     "@types/canvas-confetti": "^1.9.0",
     "@types/katex": "^0.16.8",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "^4",

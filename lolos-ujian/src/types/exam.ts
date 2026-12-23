@@ -7,6 +7,13 @@ export interface QuestionOption {
   text: string;
   score: number; // TWK/TIU: 0 or 5. TKP: 1, 2, 3, 4, 5.
   explanationPolaPikir?: string; // USP: Rationale per opsi dari sudut pandang ASN
+  imageUrl?: string;
+}
+
+export interface TieredExplanation {
+  basic: string;    // Level Pemula (Nilai Rendah / Fondasi dari Nol)
+  medium: string;   // Level Menengah (Nilai Sedang / Konsep & Eliminasi)
+  advanced: string; // Level Mahir (Nilai Tinggi / Trik Kilat & Heuristik)
 }
 
 export interface Question {
@@ -15,8 +22,10 @@ export interface Question {
   category: CategoryType;
   subCategory: string;
   questionText: string;
+  imageUrl?: string;
   options: QuestionOption[];
   generalExplanation: string;
+  tieredExplanation?: TieredExplanation;
 }
 
 export interface UserAnswer {

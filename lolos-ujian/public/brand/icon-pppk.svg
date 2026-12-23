@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pppkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#431407" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+    <linearGradient id="pppkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect width="256" height="256" rx="64" fill="url(#pppkBg)" />
+  <circle cx="128" cy="128" r="95" stroke="#ea580c" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="6 8" fill="none" />
+
+  <!-- Professional Certified Rosette / Seal -->
+  <g transform="translate(128, 115)">
+    <!-- Rosette Ribbons Behind -->
+    <path d="M -25,45 L -45,100 L -15,88 L 0,105 L 0,45 Z" fill="#9a3412" />
+    <path d="M 25,45 L 45,100 L 15,88 L 0,105 L 0,45 Z" fill="#7c2d12" />
+
+    <!-- Rosette Circle Outer Star Polygon -->
+    <circle cx="0" cy="0" r="64" fill="#fbbf24" stroke="#fed7aa" stroke-width="3" />
+    <circle cx="0" cy="0" r="54" fill="#ea580c" />
+    <circle cx="0" cy="0" r="48" fill="#431407" />
+
+    <!-- Inner Certified Checkmark & Star -->
+    <path d="M -18,-2 L -6,10 L 20,-16" stroke="#fde047" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="0" cy="24" r="3.5" fill="#fde047" />
+    <circle cx="-12" cy="22" r="2.5" fill="#fde047" />
+    <circle cx="12" cy="22" r="2.5" fill="#fde047" />
+  </g>
+</svg>

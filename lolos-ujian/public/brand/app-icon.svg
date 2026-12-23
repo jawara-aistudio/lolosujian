@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="appBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="45%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+
+    <!-- 'L' Gradient (Electric Royal Blue to Cyan) -->
+    <linearGradient id="appLGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="60%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <!-- 'U' Gradient (Cyan to Vibrant Victory Gold) -->
+    <linearGradient id="appUGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#06b6d4" />
+      <stop offset="85%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="appShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.65" />
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#2563eb" flood-opacity="0.4" />
+    </filter>
+
+    <filter id="appSpark" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="8" flood-color="#f59e0b" flood-opacity="0.9" />
+    </filter>
+  </defs>
+
+  <!-- 1. Squircle Canvas -->
+  <rect width="512" height="512" rx="116" fill="url(#appBgGrad)" />
+  <rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5" />
+  
+  <!-- Subtle circular radar lines -->
+  <circle cx="256" cy="225" r="180" stroke="rgba(56,189,248,0.12)" stroke-width="1.5" stroke-dasharray="10 8" fill="none" />
+
+  <!-- 2. Central Iconic 'LU' Monogram -->
+  <g filter="url(#appShadow)" transform="translate(18, -12)">
+    <!-- 'L' -->
+    <path d="M 124,120
+             L 178,120
+             L 158,252
+             L 242,252
+             L 230,306
+             L 94,306
+             Z"
+          fill="url(#appLGrad)" />
+
+    <!-- 'U' -->
+    <path d="M 246,120
+             L 300,120
+             L 282,238
+             C 278,262 296,274 316,274
+             C 336,274 348,260 354,238
+             L 378,136
+             L 432,136
+             L 404,244
+             C 390,296 352,322 304,322
+             C 254,322 226,294 234,244
+             Z"
+          fill="url(#appUGrad)" />
+
+    <!-- Victory Star -->
+    <g transform="translate(422, 116)" filter="url(#appSpark)">
+      <path d="M 0,-20 L 5,-5 L 20,0 L 5,5 L 0,20 L -5,5 L -20,0 L -5,-5 Z" fill="#ffffff" />
+      <circle cx="0" cy="0" r="3" fill="#fef08a" />
+    </g>
+  </g>
+
+  <!-- 3. Bottom Brand Name: LOLOS UJIAN -->
+  <rect x="186" y="380" width="140" height="4" rx="2" fill="url(#appLGrad)" opacity="0.8" />
+  <circle cx="256" cy="382" r="4" fill="#fbbf24" />
+
+  <text x="256" y="432"
+        font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Montserrat', 'Segoe UI', Roboto, sans-serif"
+        font-size="38"
+        font-weight="900"
+        letter-spacing="5"
+        fill="#ffffff"
+        text-anchor="middle">
+    LOLOS<tspan fill="#38bdf8"> UJIAN</tspan>
+  </text>
+</svg>

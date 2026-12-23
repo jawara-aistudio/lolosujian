@@ -3,7 +3,7 @@
 import React from 'react';
 import { ExamScoreResult } from '@/types/exam';
 import { PASSING_GRADE } from '@/lib/scoring';
-import { Award, CheckCircle, XCircle, BarChart2, BookOpen, RotateCcw, ShieldCheck, ChevronRight } from 'lucide-react';
+import { Award, CheckCircle, XCircle, BarChart2, BookOpen, RotateCcw, ShieldCheck, Trophy } from 'lucide-react';
 
 interface ExamResultModalProps {
   scoreResult: ExamScoreResult;
@@ -11,6 +11,7 @@ interface ExamResultModalProps {
   onOpenRadar: () => void;
   onOpenReview: () => void;
   onResetExam: () => void;
+  onOpenLeaderboard?: () => void;
 }
 
 export const ExamResultModal: React.FC<ExamResultModalProps> = ({
@@ -19,6 +20,7 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
   onOpenRadar,
   onOpenReview,
   onResetExam,
+  onOpenLeaderboard,
 }) => {
   const formatMinutesSeconds = (secs: number) => {
     const m = Math.floor(secs / 60);
@@ -132,6 +134,16 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
 
         {/* USP Action Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+          {onOpenLeaderboard && (
+            <button
+              onClick={onOpenLeaderboard}
+              className="sm:col-span-2 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-black text-xs flex items-center justify-center gap-2 shadow transition active:scale-95"
+            >
+              <Trophy className="w-4 h-4" />
+              <span>🏆 Lihat Leaderboard & Peringkat Nasional</span>
+            </button>
+          )}
+
           <button
             onClick={onOpenDiagnostic}
             className="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow transition active:scale-95"

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bumnBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#042f2e" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+    <linearGradient id="bumnTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <linearGradient id="bumnGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect width="256" height="256" rx="64" fill="url(#bumnBg)" />
+  <circle cx="128" cy="128" r="95" stroke="#2dd4bf" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="6 8" fill="none" />
+
+  <!-- Corporate Growth Towers (Holding / Enterprise) -->
+  <g transform="translate(128, 142)">
+    <!-- Left Tower -->
+    <rect x="-65" y="-50" width="36" height="75" rx="6" fill="#115e59" stroke="#2dd4bf" stroke-width="3" />
+    <line x1="-50" y1="-35" x2="-40" y2="-35" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" />
+    <line x1="-50" y1="-20" x2="-40" y2="-20" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" />
+    <line x1="-50" y1="-5" x2="-40" y2="-5" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Center High Tower -->
+    <rect x="-20" y="-85" width="40" height="110" rx="7" fill="#042f2e" stroke="url(#bumnTeal)" stroke-width="4" />
+    <line x1="-6" y1="-70" x2="6" y2="-70" stroke="#5eead4" stroke-width="4" stroke-linecap="round" />
+    <line x1="-6" y1="-50" x2="6" y2="-50" stroke="#5eead4" stroke-width="4" stroke-linecap="round" />
+    <line x1="-6" y1="-30" x2="6" y2="-30" stroke="#5eead4" stroke-width="4" stroke-linecap="round" />
+    <line x1="-6" y1="-10" x2="6" y2="-10" stroke="#5eead4" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Right Tower -->
+    <rect x="29" y="-60" width="36" height="85" rx="6" fill="#134e4a" stroke="#2dd4bf" stroke-width="3" />
+    <line x1="42" y1="-45" x2="52" y2="-45" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" />
+    <line x1="42" y1="-30" x2="52" y2="-30" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" />
+    <line x1="42" y1="-15" x2="52" y2="-15" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- AKHLAK Core Values Infinity / Star Loop -->
+  <path d="M 75,70 C 105,45 151,45 181,70" stroke="url(#bumnGold)" stroke-width="6" stroke-linecap="round" fill="none" />
+  <circle cx="128" cy="46" r="6" fill="#fde047" />
+  <circle cx="75" cy="70" r="4" fill="#fbbf24" />
+  <circle cx="181" cy="70" r="4" fill="#fbbf24" />
+
+  <!-- Base Baseline -->
+  <line x1="50" y1="172" x2="206" y2="172" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+</svg>

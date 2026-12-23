@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tkaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e1065" />
+      <stop offset="100%" stop-color="#581c87" />
+    </linearGradient>
+    <linearGradient id="tkaViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <linearGradient id="tkaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect width="256" height="256" rx="64" fill="url(#tkaBg)" />
+  <circle cx="128" cy="128" r="95" stroke="#c084fc" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="6 6" fill="none" />
+
+  <!-- Open Book of Knowledge -->
+  <g transform="translate(128, 142)">
+    <!-- Book Left Page -->
+    <path d="M 0,-5 C -25,-25 -65,-22 -90,-10 L -90,45 C -65,35 -25,36 0,55 Z" 
+          fill="#faf5ff" 
+          stroke="#a855f7" 
+          stroke-width="3" />
+    <!-- Book Right Page -->
+    <path d="M 0,-5 C 25,-25 65,-22 90,-10 L 90,45 C 65,35 25,36 0,55 Z" 
+          fill="#f3e8ff" 
+          stroke="#a855f7" 
+          stroke-width="3" />
+
+    <!-- Text Lines on Pages -->
+    <line x1="-75" y1="5" x2="-20" y2="-5" stroke="#c084fc" stroke-width="3" stroke-linecap="round" />
+    <line x1="-75" y1="20" x2="-20" y2="10" stroke="#c084fc" stroke-width="3" stroke-linecap="round" />
+    <line x1="-75" y1="35" x2="-35" y2="25" stroke="#c084fc" stroke-width="3" stroke-linecap="round" />
+
+    <line x1="20" y1="-5" x2="75" y2="5" stroke="#a855f7" stroke-width="3" stroke-linecap="round" />
+    <line x1="20" y1="10" x2="75" y2="20" stroke="#a855f7" stroke-width="3" stroke-linecap="round" />
+    <line x1="35" y1="25" x2="75" y2="35" stroke="#a855f7" stroke-width="3" stroke-linecap="round" />
+    
+    <!-- Spine Center -->
+    <line x1="0" y1="-5" x2="0" y2="55" stroke="#7e22ce" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Torch of Academic Excellence / Wisdom Flame -->
+  <g transform="translate(128, 70)">
+    <!-- Torch Handle -->
+    <path d="M -8,30 L 8,30 L 4,50 L -4,50 Z" fill="#9333ea" />
+    <ellipse cx="0" cy="30" rx="14" ry="4" fill="#a855f7" />
+    
+    <!-- Flame Outer -->
+    <path d="M 0,-35 C 18,-15 22,5 0,25 C -22,5 -18,-15 0,-35 Z" fill="url(#tkaGold)" />
+    <!-- Flame Inner Core -->
+    <path d="M 0,-20 C 10,-6 12,5 0,16 C -12,5 -10,-6 0,-20 Z" fill="#ffffff" />
+  </g>
+</svg>

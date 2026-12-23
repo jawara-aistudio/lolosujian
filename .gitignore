@@ -84,5 +84,11 @@ bahan materi/
 
 # Misc
 *.pem
-.vercel
 .netlify
+nul
+
+# Video studio (separate project)
+video-studio/node_modules/
+video-studio/.next/
+video-studio/out/
+video-studio/dist/

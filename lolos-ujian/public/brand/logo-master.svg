@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient for Icon -->
+    <linearGradient id="logoBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <!-- Shield Gradient -->
+    <linearGradient id="logoShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+
+    <!-- Checkmark Gradient -->
+    <linearGradient id="logoCheck" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+
+    <!-- Gold Spark -->
+    <linearGradient id="sparkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fde047" />
+    </linearGradient>
+
+    <filter id="shadowIcon" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- LEFT: ICON EMBLEM (180x180 scaled to fits 20,20) -->
+  <g transform="translate(20, 20)">
+    <!-- Base Squircle -->
+    <rect width="180" height="180" rx="46" fill="url(#logoBgGrad)" filter="url(#shadowIcon)" />
+    
+    <!-- Outer accent ring -->
+    <circle cx="90" cy="90" r="75" stroke="rgba(56,189,248,0.2)" stroke-width="1.5" stroke-dasharray="4 6" fill="none" />
+
+    <!-- Shield Inner -->
+    <path d="M 90,34 
+             C 116,40 138,44 144,50 
+             C 144,90 128,130 90,150 
+             C 52,130 36,90 36,50 
+             C 42,44 64,40 90,34 Z" 
+          fill="url(#logoShield)" />
+
+    <path d="M 90,40 
+             C 112,46 130,50 136,54 
+             C 136,88 122,122 90,140 
+             C 58,122 44,88 44,54 
+             C 50,50 68,46 90,40 Z" 
+          fill="#1e293b" 
+          opacity="0.9" />
+
+    <!-- Victory Checkmark -->
+    <path d="M 64,88 L 84,108 L 126,60" 
+          stroke="url(#logoCheck)" 
+          stroke-width="14" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          fill="none" />
+
+    <!-- Gold Spark -->
+    <path d="M 126,58 L 128,52 L 134,50 L 128,48 L 126,42 L 124,48 L 118,50 L 124,52 Z" 
+          fill="url(#sparkGold)" />
+  </g>
+
+  <!-- RIGHT: BRAND TYPOGRAPHY -->
+  <g transform="translate(230, 0)">
+    <!-- Brand Name: LOLOS UJIAN -->
+    <text x="0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="76" letter-spacing="-1.5" fill="#0f172a">
+      Lolos<tspan fill="#2563eb">Ujian</tspan>
+    </text>
+
+    <!-- Accent Dot with Crown/Spark -->
+    <circle cx="438" cy="62" r="7" fill="#f59e0b" />
+
+    <!-- Verified Pill Badge -->
+    <g transform="translate(460, 68)">
+      <rect width="118" height="26" rx="13" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+      <text x="59" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-weight="800" font-size="11" fill="#1d4ed8" text-anchor="middle" letter-spacing="0.5">
+        CAT &amp; CBT PRO
+      </text>
+    </g>
+
+    <!-- Subtitle / Platform Mission -->
+    <text x="0" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="19" letter-spacing="0.2" fill="#64748b">
+      Platform Simulasi &amp; Diagnostik Kelulusan Seleksi Nasional
+    </text>
+
+    <!-- Exam Tags Matrix -->
+    <g transform="translate(0, 172)">
+      <!-- Tag 1: CPNS & KEDINASAN -->
+      <rect x="0" y="0" width="138" height="24" rx="6" fill="#003366" fill-opacity="0.1" />
+      <text x="69" y="16" font-family="sans-serif" font-size="11" font-weight="700" fill="#003366" text-anchor="middle">CPNS &amp; Kedinasan</text>
+
+      <!-- Tag 2: UTBK-SNBT -->
+      <rect x="146" y="0" width="92" height="24" rx="6" fill="#1d4ed8" fill-opacity="0.1" />
+      <text x="192" y="16" font-family="sans-serif" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">UTBK-SNBT</text>
+
+      <!-- Tag 3: BUMN -->
+      <rect x="246" y="0" width="68" height="24" rx="6" fill="#0f766e" fill-opacity="0.1" />
+      <text x="280" y="16" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">BUMN</text>
+
+      <!-- Tag 4: TKA & UNAS -->
+      <rect x="322" y="0" width="118" height="24" rx="6" fill="#7c3aed" fill-opacity="0.1" />
+      <text x="381" y="16" font-family="sans-serif" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">TKA &amp; Sekolah</text>
+
+      <!-- Tag 5: PPPK -->
+      <rect x="448" y="0" width="65" height="24" rx="6" fill="#ea580c" fill-opacity="0.1" />
+      <text x="480.5" y="16" font-family="sans-serif" font-size="11" font-weight="700" fill="#ea580c" text-anchor="middle">PPPK</text>
+    </g>
+  </g>
+</svg>

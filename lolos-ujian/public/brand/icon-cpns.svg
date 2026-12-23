@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cpnsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1b32" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="cpnsGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+    <linearGradient id="cpnsEmblem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect width="256" height="256" rx="64" fill="url(#cpnsBg)" />
+  <circle cx="128" cy="128" r="95" stroke="#f59e0b" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="6 8" fill="none" />
+
+  <!-- Official State Shield -->
+  <path d="M 128,45 
+           C 168,56 198,62 206,72 
+           C 206,140 180,185 128,212 
+           C 76,185 50,140 50,72 
+           C 58,62 88,56 128,45 Z" 
+        fill="#0f172a" 
+        stroke="url(#cpnsGold)" 
+        stroke-width="5" />
+
+  <!-- Garuda Wing Silhouette / Ribbons -->
+  <path d="M 78,110 C 95,90 128,95 128,95 C 128,95 161,90 178,110 C 160,135 128,130 128,130 C 128,130 96,135 78,110 Z" 
+        fill="url(#cpnsGold)" 
+        opacity="0.85" />
+
+  <!-- NIP Badge / Checkmark -->
+  <circle cx="128" cy="148" r="28" fill="#1e3a8a" stroke="#fbbf24" stroke-width="3" />
+  <path d="M 117,148 L 125,156 L 140,140" stroke="#fde047" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- 5 Stars of Pancasila / TWK Focus -->
+  <g fill="url(#cpnsGold)" transform="translate(128, 72) scale(0.7)">
+    <path d="M 0,-15 L 4,-4 L 15,-4 L 6,3 L 10,14 L 0,7 L -10,14 L -6,3 L -15,-4 L -4,-4 Z" />
+  </g>
+</svg>

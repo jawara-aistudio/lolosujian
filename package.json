@@ -8,6 +8,9 @@
   "scripts": {
     "dev": "npm run dev --workspace=lolos-ujian",
     "build": "npm run build --workspace=lolos-ujian",
+    "android:sync": "npm run android:sync --workspace=lolos-ujian",
+    "android:open": "npm run android:open --workspace=lolos-ujian",
+    "android:apk": "npm run android:apk --workspace=lolos-ujian",
     "start": "npm run start --workspace=lolos-ujian",
     "lint": "npm run lint --workspace=lolos-ujian"
   }
